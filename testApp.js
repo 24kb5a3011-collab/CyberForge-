@@ -1,0 +1,12 @@
+const express = require('express');
+const bodyParser = require('body-parser');
+const cors = require('cors');
+require('dotenv').config({path:'.env.test'});
+const authRoutes = require('./routes/auth');
+const courseRoutes = require('./routes/courses');
+const app = express();
+app.use(cors());
+app.use(bodyParser.json());
+app.use('/api/auth', authRoutes);
+app.use('/api/courses', courseRoutes);
+module.exports = app;
